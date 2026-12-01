@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f5f2;
+  --fg: #1b1b1f;
+  --mut: #6b6b73;
+  --card: #fff;
+  --line: #e3e1db;
+  --acc: #3b5bdb;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1115; --fg: #ececf1; --mut: #9a9aa6; --card: #171a21; --line: #272b35; --acc: #7c93ff; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; display: grid; gap: 20px; }
+h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+h2 { margin: 0; font-size: 15px; }
+header p { margin: 4px 0 0; color: var(--mut); }
+
+#drop {
+  display: grid; gap: 4px; place-items: center; padding: 44px 20px; text-align: center; cursor: pointer;
+  border: 2px dashed var(--line); border-radius: 16px; background: var(--card); transition: border-color 0.15s;
+}
+#drop span { color: var(--mut); font-size: 14px; }
+#drop:hover, #drop.over { border-color: var(--acc); }
+
+section { display: grid; gap: 14px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.row label { flex: 1; min-width: 180px; display: grid; gap: 6px; font-size: 13px; color: var(--mut); }
+select { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); font: inherit; }
+
+button, .button {
+  padding: 11px 18px; border: 0; border-radius: 10px; background: var(--acc); color: #fff;
+  font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer;
+}
+button:disabled { opacity: 0.5; cursor: default; }
+#stop { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+
+progress { width: 100%; height: 8px; accent-color: var(--acc); }
+#info, #detail { color: var(--mut); font-size: 14px; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.pair p { margin: 0; }
+.pair p:first-child { color: var(--mut); }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }

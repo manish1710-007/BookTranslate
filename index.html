@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BookTranslate</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>BookTranslate</h1>
+        <p>Upload an EPUB and read it in another language. Translation runs on your device; your book is never uploaded.</p>
+      </header>
+
+      <label id="drop">
+        <input id="file" type="file" accept=".epub,application/epub+zip" hidden />
+        <strong>Drop an EPUB here</strong>
+        <span>or click to choose a file</span>
+      </label>
+
+      <section id="setup" hidden>
+        <div id="info"></div>
+        <div class="row">
+          <label>From <select id="src"></select></label>
+          <label>To <select id="tgt"></select></label>
+        </div>
+        <div class="row">
+          <button id="go">Translate</button>
+          <button id="stop" hidden>Cancel</button>
+        </div>
+      </section>
+
+      <section id="status" hidden>
+        <div id="phase"></div>
+        <progress id="bar" max="1" value="0"></progress>
+        <div id="detail"></div>
+      </section>
+
+      <section id="preview" hidden>
+        <h2>Side by side</h2>
+        <div id="pairs"></div>
+      </section>
+
+      <section id="done" hidden>
+        <a id="dl" class="button">Download translated EPUB</a>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
