@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "tsx test/smoke.ts",
-    "test:epubcheck": "tsx test/epubcheck.ts"
+    "test:epubcheck": "tsx test/epubcheck.ts",
+    "test:epub2": "tsx test/epub2.ts"
   },
   "devDependencies": {
     "@types/jsdom": "^30.0.0",
